@@ -7,6 +7,7 @@ final class SettingsWindowController: NSWindowController, DataStoreObserver {
     private let launchCheckbox = NSButton(checkboxWithTitle: "登录后自动启动", target: nil, action: nil)
     private let intervalField = NSTextField()
     private let durationField = NSTextField()
+    private let categoryPopup = NSPopUpButton()
     private let statusLabel = NSTextField(labelWithString: "")
 
     init(store: DataStore) {
@@ -39,7 +40,7 @@ final class SettingsWindowController: NSWindowController, DataStoreObserver {
         let title = NSTextField(labelWithString: "MottoPing")
         title.font = .systemFont(ofSize: 22, weight: .semibold)
 
-        let subtitle = NSTextField(labelWithString: "管理你的格言、提醒频率和弹窗行为。")
+        let subtitle = NSTextField(labelWithString: "管理你的格言、分类和弹窗行为。")
         subtitle.textColor = .secondaryLabelColor
 
         reminderCheckbox.target = self
@@ -77,7 +78,20 @@ final class SettingsWindowController: NSWindowController, DataStoreObserver {
         settingsStack.spacing = 18
         settingsStack.alignment = .centerY
 
-        tableView.headerView = nil
+        let categoryLabel = NSTextField(labelWithString: "当前显示分类")
+        categoryPopup.target = self
+        categoryPopup.action = #selector(selectCategory)
+        categoryPopup.translatesAutoresizingMaskIntoConstraints = false
+        categoryPopup.widthAnchor.constraint(equalToConstant: 180).isActive = true
+
+        let newCategoryButton = button("新建分类", action: #selector(createCategory))
+        let renameCategoryButton = button("重命名", action: #selector(renameCategory))
+
+        let categoryStack = NSStackView(views: [categoryLabel, categoryPopup, newCategoryButton, renameCategoryButton])
+        categoryStack.orientation = .horizontal
+        categoryStack.spacing = 8
+        categoryStack.alignment = .centerY
+
         tableView.delegate = self
         tableView.dataSource = self
         tableView.usesAlternatingRowBackgroundColors = true
@@ -88,9 +102,14 @@ final class SettingsWindowController: NSWindowController, DataStoreObserver {
         stateColumn.width = 96
         tableView.addTableColumn(stateColumn)
 
+        let categoryColumn = NSTableColumn(identifier: NSUserInterfaceItemIdentifier("category"))
+        categoryColumn.title = "分类"
+        categoryColumn.width = 120
+        tableView.addTableColumn(categoryColumn)
+
         let textColumn = NSTableColumn(identifier: NSUserInterfaceItemIdentifier("text"))
         textColumn.title = "格言"
-        textColumn.width = 560
+        textColumn.width = 440
         tableView.addTableColumn(textColumn)
 
         let scrollView = NSScrollView()
@@ -103,7 +122,7 @@ final class SettingsWindowController: NSWindowController, DataStoreObserver {
         let deleteButton = button("删除", action: #selector(deleteMotto))
         let enableButton = button("启用/禁用", action: #selector(toggleMottoEnabled))
         let pinButton = button("持续显示/取消", action: #selector(togglePinnedMotto))
-        let importButton = button("导入", action: #selector(importMottos))
+        let importButton = button("导入到分类", action: #selector(importMottos))
         let exportButton = button("导出", action: #selector(exportMottos))
 
         let buttonStack = NSStackView(views: [addButton, editButton, deleteButton, enableButton, pinButton, importButton, exportButton])
@@ -114,7 +133,7 @@ final class SettingsWindowController: NSWindowController, DataStoreObserver {
         statusLabel.textColor = .secondaryLabelColor
         statusLabel.lineBreakMode = .byTruncatingTail
 
-        let root = NSStackView(views: [title, subtitle, settingsStack, scrollView, buttonStack, statusLabel])
+        let root = NSStackView(views: [title, subtitle, settingsStack, categoryStack, scrollView, buttonStack, statusLabel])
         root.orientation = .vertical
         root.spacing = 14
         root.edgeInsets = NSEdgeInsets(top: 20, left: 22, bottom: 18, right: 22)
@@ -141,6 +160,7 @@ final class SettingsWindowController: NSWindowController, DataStoreObserver {
         launchCheckbox.state = store.settings.launchAtLogin ? .on : .off
         intervalField.stringValue = String(store.settings.intervalSeconds)
         durationField.stringValue = String(store.settings.displayDurationSeconds)
+        reloadCategoryPopup()
         tableView.reloadData()
         updateStatus()
     }
@@ -150,19 +170,48 @@ final class SettingsWindowController: NSWindowController, DataStoreObserver {
             statusLabel.stringValue = message
             return
         }
-        let enabledCount = store.enabledMottos().count
+        let activeCategory = store.settings.activeCategoryId
+        let enabledCount = store.enabledMottos(in: activeCategory).count
+        let currentCount = store.allMottos(in: activeCategory).count
+        let categoryName = activeCategory.map { store.categoryName(for: $0) } ?? "全部格言"
         if let pinnedID = store.settings.pinnedMottoId,
            let pinned = store.mottos.first(where: { $0.id == pinnedID }) {
-            statusLabel.stringValue = "共 \(store.mottos.count) 条格言，\(enabledCount) 条启用。当前持续显示：“\(pinned.text)”"
+            statusLabel.stringValue = "当前显示：\(categoryName)。共 \(currentCount) 条格言，\(enabledCount) 条启用。当前持续显示：“\(pinned.text)”"
         } else {
-            statusLabel.stringValue = "共 \(store.mottos.count) 条格言，\(enabledCount) 条启用。当前为随机不重复轮播。"
+            statusLabel.stringValue = "当前显示：\(categoryName)。共 \(currentCount) 条格言，\(enabledCount) 条启用。当前为随机不重复轮播。"
         }
     }
 
     private func selectedMotto() -> Motto? {
         let row = tableView.selectedRow
-        guard row >= 0, row < store.allMottos().count else { return nil }
-        return store.allMottos()[row]
+        let mottos = displayedMottos()
+        guard row >= 0, row < mottos.count else { return nil }
+        return mottos[row]
+    }
+
+    private func displayedMottos() -> [Motto] {
+        store.allMottos(in: store.settings.activeCategoryId)
+    }
+
+    private func selectedCategoryId() -> UUID? {
+        categoryPopup.selectedItem?.representedObject as? UUID
+    }
+
+    private func reloadCategoryPopup() {
+        categoryPopup.removeAllItems()
+        categoryPopup.addItem(withTitle: "全部格言")
+        categoryPopup.item(at: 0)?.representedObject = nil
+        for category in store.categories.sorted(by: { $0.createdAt < $1.createdAt }) {
+            categoryPopup.addItem(withTitle: category.name)
+            categoryPopup.lastItem?.representedObject = category.id
+        }
+
+        if let active = store.settings.activeCategoryId,
+           let item = categoryPopup.itemArray.first(where: { ($0.representedObject as? UUID) == active }) {
+            categoryPopup.select(item)
+        } else {
+            categoryPopup.selectItem(at: 0)
+        }
     }
 
     @objc private func toggleReminder() {
@@ -187,9 +236,30 @@ final class SettingsWindowController: NSWindowController, DataStoreObserver {
         }
     }
 
+    @objc private func selectCategory() {
+        store.setActiveCategory(id: selectedCategoryId())
+    }
+
+    @objc private func createCategory() {
+        promptForText(title: "新建分类", placeholder: "输入分类名称", initialText: "") { [weak self] name in
+            self?.store.createCategory(name: name)
+        }
+    }
+
+    @objc private func renameCategory() {
+        guard let id = store.settings.activeCategoryId else {
+            showError("请先选择一个具体分类。")
+            return
+        }
+        promptForText(title: "重命名分类", placeholder: "输入分类名称", initialText: store.categoryName(for: id)) { [weak self] name in
+            self?.store.renameCategory(id: id, name: name)
+        }
+    }
+
     @objc private func addMotto() {
         promptForMotto(title: "添加格言", initialText: "") { [weak self] text in
-            self?.store.addMotto(text: text)
+            guard let self else { return }
+            self.store.addMotto(text: text, categoryId: self.store.settings.activeCategoryId)
         }
     }
 
@@ -234,19 +304,22 @@ final class SettingsWindowController: NSWindowController, DataStoreObserver {
         panel.allowsMultipleSelection = false
         panel.canChooseDirectories = false
         if panel.runModal() == .OK, let url = panel.url {
-            do {
-                try store.importMottos(from: url)
-                updateStatus("导入完成。")
-            } catch {
-                showError("导入失败：\(error.localizedDescription)")
+            promptForImportCategory { [weak self] categoryId in
+                guard let self else { return }
+                do {
+                    try self.store.importMottos(from: url, categoryId: categoryId)
+                    self.updateStatus("导入完成：\(self.store.categoryName(for: categoryId))。")
+                } catch {
+                    self.showError("导入失败：\(error.localizedDescription)")
+                }
             }
         }
     }
 
     @objc private func exportMottos() {
         let panel = NSSavePanel()
-        panel.nameFieldStringValue = "mottos.json"
-        panel.allowedContentTypes = [.json, .plainText]
+        panel.nameFieldStringValue = "mottos.txt"
+        panel.allowedContentTypes = [.plainText]
         if panel.runModal() == .OK, let url = panel.url {
             do {
                 try store.exportMottos(to: url)
@@ -258,6 +331,10 @@ final class SettingsWindowController: NSWindowController, DataStoreObserver {
     }
 
     private func promptForMotto(title: String, initialText: String, onSave: @escaping (String) -> Void) {
+        promptForText(title: title, placeholder: "输入你的格言", initialText: initialText, onSave: onSave)
+    }
+
+    private func promptForText(title: String, placeholder: String, initialText: String, onSave: @escaping (String) -> Void) {
         let alert = NSAlert()
         alert.messageText = title
         alert.addButton(withTitle: "保存")
@@ -265,11 +342,33 @@ final class SettingsWindowController: NSWindowController, DataStoreObserver {
 
         let textField = NSTextField(frame: NSRect(x: 0, y: 0, width: 420, height: 28))
         textField.stringValue = initialText
-        textField.placeholderString = "输入你的格言"
+        textField.placeholderString = placeholder
         alert.accessoryView = textField
 
         if alert.runModal() == .alertFirstButtonReturn {
             onSave(textField.stringValue)
+        }
+    }
+
+    private func promptForImportCategory(onSelect: @escaping (UUID?) -> Void) {
+        let alert = NSAlert()
+        alert.messageText = "导入到分类"
+        alert.addButton(withTitle: "导入")
+        alert.addButton(withTitle: "取消")
+
+        let popup = NSPopUpButton(frame: NSRect(x: 0, y: 0, width: 260, height: 28))
+        for category in store.categories.sorted(by: { $0.createdAt < $1.createdAt }) {
+            popup.addItem(withTitle: category.name)
+            popup.lastItem?.representedObject = category.id
+        }
+        if let active = store.settings.activeCategoryId,
+           let item = popup.itemArray.first(where: { ($0.representedObject as? UUID) == active }) {
+            popup.select(item)
+        }
+        alert.accessoryView = popup
+
+        if alert.runModal() == .alertFirstButtonReturn {
+            onSelect(popup.selectedItem?.representedObject as? UUID)
         }
     }
 
@@ -283,11 +382,11 @@ final class SettingsWindowController: NSWindowController, DataStoreObserver {
 
 extension SettingsWindowController: NSTableViewDataSource, NSTableViewDelegate {
     func numberOfRows(in tableView: NSTableView) -> Int {
-        store.allMottos().count
+        displayedMottos().count
     }
 
     func tableView(_ tableView: NSTableView, viewFor tableColumn: NSTableColumn?, row: Int) -> NSView? {
-        let motto = store.allMottos()[row]
+        let motto = displayedMottos()[row]
         let identifier = tableColumn?.identifier.rawValue ?? "cell"
         let cellID = NSUserInterfaceItemIdentifier(identifier)
         let textField = (tableView.makeView(withIdentifier: cellID, owner: self) as? NSTextField) ?? NSTextField(labelWithString: "")
@@ -301,6 +400,9 @@ extension SettingsWindowController: NSTableViewDataSource, NSTableViewDelegate {
                 parts.append("持续")
             }
             textField.stringValue = parts.joined(separator: " / ")
+            textField.textColor = motto.enabled ? .secondaryLabelColor : .tertiaryLabelColor
+        } else if identifier == "category" {
+            textField.stringValue = store.categoryName(for: motto.categoryId)
             textField.textColor = motto.enabled ? .secondaryLabelColor : .tertiaryLabelColor
         } else {
             textField.stringValue = motto.text

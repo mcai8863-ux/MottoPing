@@ -5,7 +5,10 @@ protocol DataStoreObserver: AnyObject {
 }
 
 final class DataStore {
+    static let uncategorizedCategoryName = "未分类"
+
     private(set) var mottos: [Motto]
+    private(set) var categories: [MottoCategory]
     private(set) var settings: AppSettings
 
     private let dataURL: URL
@@ -29,12 +32,15 @@ final class DataStore {
         if let data = try? Data(contentsOf: dataURL),
            let decoded = try? decoder.decode(AppData.self, from: data) {
             mottos = decoded.mottos
+            categories = decoded.categories
             settings = decoded.settings
         } else {
             mottos = []
+            categories = []
             settings = .default
             save()
         }
+        migrateCategoriesIfNeeded()
         reconcilePinnedMotto()
     }
 
@@ -46,14 +52,52 @@ final class DataStore {
         mottos.sorted { $0.createdAt < $1.createdAt }
     }
 
-    func enabledMottos() -> [Motto] {
-        allMottos().filter(\.enabled)
+    func allMottos(in categoryId: UUID?) -> [Motto] {
+        guard let categoryId else { return allMottos() }
+        return allMottos().filter { $0.categoryId == categoryId }
     }
 
-    func addMotto(text: String) {
+    func enabledMottos(in categoryId: UUID? = nil) -> [Motto] {
+        allMottos(in: categoryId).filter(\.enabled)
+    }
+
+    func categoryName(for categoryId: UUID?) -> String {
+        guard let categoryId else { return Self.uncategorizedCategoryName }
+        return categories.first(where: { $0.id == categoryId })?.name ?? Self.uncategorizedCategoryName
+    }
+
+    func createCategory(name: String) {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        guard !categories.contains(where: { $0.name == trimmed }) else { return }
+        categories.append(MottoCategory(name: trimmed))
+        persistAndNotify()
+    }
+
+    func renameCategory(id: UUID, name: String) {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty,
+              let index = categories.firstIndex(where: { $0.id == id }),
+              !categories.contains(where: { $0.id != id && $0.name == trimmed }) else { return }
+        categories[index].name = trimmed
+        persistAndNotify()
+    }
+
+    func setActiveCategory(id: UUID?) {
+        if let id, categories.contains(where: { $0.id == id }) {
+            settings.activeCategoryId = id
+        } else {
+            settings.activeCategoryId = nil
+        }
+        settings.shownMottoIdsInCurrentCycle.removeAll()
+        reconcilePinnedMotto()
+        persistAndNotify()
+    }
+
+    func addMotto(text: String, categoryId: UUID? = nil) {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
-        mottos.append(Motto(text: trimmed))
+        mottos.append(Motto(text: trimmed, categoryId: categoryId ?? defaultCategoryId()))
         persistAndNotify()
     }
 
@@ -110,7 +154,7 @@ final class DataStore {
         save()
     }
 
-    func importMottos(from url: URL) throws {
+    func importMottos(from url: URL, categoryId: UUID? = nil) throws {
         let data = try Data(contentsOf: url)
         let imported: [Motto]
         if url.pathExtension.lowercased() == "json" {
@@ -119,18 +163,35 @@ final class DataStore {
             let content = String(decoding: data, as: UTF8.self)
             imported = content
                 .split(whereSeparator: \.isNewline)
-                .map { line in
-                    let text = String(line).trimmingCharacters(in: .whitespacesAndNewlines)
-                    return Motto(text: text)
+                .compactMap { line -> Motto? in
+                    var text = String(line).trimmingCharacters(in: .whitespacesAndNewlines)
+                    guard !text.isEmpty,
+                          text != "<!---->",
+                          text != "\\",
+                          !text.hasPrefix("###") else { return nil }
+                    if text.hasPrefix("*") {
+                        text.removeFirst()
+                    }
+                    text = text.trimmingCharacters(in: .whitespacesAndNewlines)
+                    while let first = text.first, first == "." || first == "。" {
+                        text.removeFirst()
+                    }
+                    text = text.trimmingCharacters(in: .whitespacesAndNewlines)
+                    guard !text.isEmpty else { return nil }
+                    return Motto(text: text, categoryId: categoryId ?? defaultCategoryId())
                 }
-                .filter { !$0.text.isEmpty }
         }
 
-        var seen = Set(mottos.map { $0.text })
-        let unique = imported.filter { motto in
-            guard !seen.contains(motto.text) else { return false }
-            seen.insert(motto.text)
-            return true
+        let targetCategoryId = categoryId ?? settings.activeCategoryId ?? defaultCategoryId()
+        var seen = Set(mottos.filter { $0.categoryId == targetCategoryId }.map { $0.text })
+        let unique = imported.compactMap { motto -> Motto? in
+            let text = motto.text.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !text.isEmpty, !seen.contains(text) else { return nil }
+            seen.insert(text)
+            var importedMotto = motto
+            importedMotto.text = text
+            importedMotto.categoryId = targetCategoryId
+            return importedMotto
         }
         mottos.append(contentsOf: unique)
         persistAndNotify()
@@ -152,7 +213,7 @@ final class DataStore {
     }
 
     private func save() {
-        let appData = AppData(mottos: mottos, settings: settings)
+        let appData = AppData(mottos: mottos, categories: categories, settings: settings)
         if let data = try? encoder.encode(appData) {
             try? data.write(to: dataURL, options: .atomic)
         }
@@ -171,9 +232,33 @@ final class DataStore {
 
     private func reconcilePinnedMotto() {
         if let pinned = settings.pinnedMottoId,
-           !mottos.contains(where: { $0.id == pinned && $0.enabled }) {
+           !enabledMottos(in: settings.activeCategoryId).contains(where: { $0.id == pinned }) {
             settings.pinnedMottoId = nil
             settings.selectionMode = .randomCycle
+        }
+        if let active = settings.activeCategoryId,
+           !categories.contains(where: { $0.id == active }) {
+            settings.activeCategoryId = nil
+        }
+    }
+
+    private func defaultCategoryId() -> UUID {
+        migrateCategoriesIfNeeded()
+        return categories.first(where: { $0.name == Self.uncategorizedCategoryName })?.id ?? categories[0].id
+    }
+
+    private func migrateCategoriesIfNeeded() {
+        if categories.isEmpty {
+            categories.append(MottoCategory(name: Self.uncategorizedCategoryName))
+        }
+        guard let uncategorizedId = categories.first(where: { $0.name == Self.uncategorizedCategoryName })?.id else { return }
+        var changed = false
+        for index in mottos.indices where mottos[index].categoryId == nil {
+            mottos[index].categoryId = uncategorizedId
+            changed = true
+        }
+        if changed {
+            save()
         }
     }
 }

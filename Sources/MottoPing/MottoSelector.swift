@@ -8,7 +8,7 @@ final class MottoSelector {
     }
 
     func nextMotto() -> Motto? {
-        let enabled = store.enabledMottos()
+        let enabled = store.enabledMottos(in: store.settings.activeCategoryId)
         guard !enabled.isEmpty else { return nil }
 
         if store.settings.selectionMode == .pinned,

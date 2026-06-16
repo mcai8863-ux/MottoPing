@@ -61,13 +61,14 @@ private final class PopupView: NSView {
     private let borderView = BorderView()
     private let iconView = NSImageView()
     private let titleLabel = NSTextField(labelWithString: "MottoPing")
+    private let copyButton = NSButton(title: "", target: nil, action: nil)
     private let closeButton = NSButton(title: "", target: nil, action: nil)
     private let contentWidth: CGFloat = 320
     private let horizontalPadding: CGFloat = 18
     private let topPadding: CGFloat = 14
     private let bottomPadding: CGFloat = 16
     private let headerHeight: CGFloat = 24
-    private let fontSize: CGFloat = 13
+    private let fontSize: CGFloat = 14
 
     init(text: String) {
         self.text = text
@@ -96,6 +97,17 @@ private final class PopupView: NSView {
 
         textView.translatesAutoresizingMaskIntoConstraints = false
 
+        copyButton.image = NSImage(systemSymbolName: "doc.on.doc.fill", accessibilityDescription: "复制")
+        copyButton.symbolConfiguration = NSImage.SymbolConfiguration(pointSize: 14, weight: .semibold)
+        copyButton.imagePosition = .imageOnly
+        copyButton.bezelStyle = .inline
+        copyButton.isBordered = false
+        copyButton.contentTintColor = .secondaryLabelColor
+        copyButton.target = self
+        copyButton.action = #selector(copyTapped)
+        copyButton.toolTip = "复制格言"
+        copyButton.translatesAutoresizingMaskIntoConstraints = false
+
         closeButton.image = NSImage(systemSymbolName: "xmark.circle.fill", accessibilityDescription: "关闭")
         closeButton.symbolConfiguration = NSImage.SymbolConfiguration(pointSize: 15, weight: .semibold)
         closeButton.imagePosition = .imageOnly
@@ -112,6 +124,7 @@ private final class PopupView: NSView {
         addSubview(iconView)
         addSubview(titleLabel)
         addSubview(textView)
+        addSubview(copyButton)
         addSubview(closeButton)
 
         NSLayoutConstraint.activate([
@@ -132,7 +145,12 @@ private final class PopupView: NSView {
 
             titleLabel.centerYAnchor.constraint(equalTo: iconView.centerYAnchor),
             titleLabel.leadingAnchor.constraint(equalTo: iconView.trailingAnchor, constant: 7),
-            titleLabel.trailingAnchor.constraint(lessThanOrEqualTo: closeButton.leadingAnchor, constant: -8),
+            titleLabel.trailingAnchor.constraint(lessThanOrEqualTo: copyButton.leadingAnchor, constant: -8),
+
+            copyButton.centerYAnchor.constraint(equalTo: iconView.centerYAnchor),
+            copyButton.trailingAnchor.constraint(equalTo: closeButton.leadingAnchor, constant: -2),
+            copyButton.widthAnchor.constraint(equalToConstant: 36),
+            copyButton.heightAnchor.constraint(equalToConstant: 32),
 
             closeButton.centerYAnchor.constraint(equalTo: iconView.centerYAnchor),
             closeButton.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -8),
@@ -152,6 +170,12 @@ private final class PopupView: NSView {
 
     @objc private func closeTapped() {
         onClose?()
+    }
+
+    @objc private func copyTapped() {
+        let pasteboard = NSPasteboard.general
+        pasteboard.clearContents()
+        pasteboard.setString(text, forType: .string)
     }
 
     func preferredWindowSize(maxHeight: CGFloat) -> CGSize {
