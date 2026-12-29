@@ -1,0 +1,672 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00BB478872671C6D1F617E5F /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F575F1C016B829CCAB59074 /* WidgetSnapshot.swift */; };
+		0B9FD481CDBA952AD0B6D229 /* DataStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C900E28313596E6E804B9AC /* DataStore.swift */; };
+		205A5282E50D8B7BDF5E29A0 /* NextMottoIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE4C32FC00F70300B7E492A6 /* NextMottoIntent.swift */; };
+		24303FF0E01240600163A908 /* LocalDeviceStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1469C0F36EF845690C9FF042 /* LocalDeviceStore.swift */; };
+		263E36ABFE0CFE50D96FB10F /* PersistenceModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3311AAEF13373535F0CDFEE /* PersistenceModels.swift */; };
+		2EDCFF0F76E7E3E8CB0B5AFA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F0A37651FBE435C26D96ED01 /* Assets.xcassets */; };
+		31D4F2C9E6A74D6A9C124A01 /* MottoPing.icns in Resources */ = {isa = PBXBuildFile; fileRef = 31D4F2C9E6A74D6A9C124A02 /* MottoPing.icns */; };
+		38D286ACBE530EAF2A86123A /* NextMottoIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE4C32FC00F70300B7E492A6 /* NextMottoIntent.swift */; };
+		43C34BD622920D2708E2A631 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37A393F9F755F7AF5016501C /* Models.swift */; };
+		440751A807C99DC0820925ED /* RootViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0F2CB2CE9EBF9A4940B2A45 /* RootViews.swift */; };
+		473899A546BD975BD1D2CEF1 /* MottoPingWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = F82EB444187406E6E6B4124D /* MottoPingWidgets.swift */; };
+		48C325CF0C81C6873FE71464 /* SettingsWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7131D3DCAEADD525B5DBB0C1 /* SettingsWindowController.swift */; };
+		55149817082A8753C34766DF /* ReminderController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B24A070E37BDB301989308C8 /* ReminderController.swift */; };
+		6F5121CE613898999C2A0414 /* MottoSelector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FD5E3646E2E4B023C1CD99F /* MottoSelector.swift */; };
+		88085E16BDB20A3CCFE0979F /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 353327B96F8C2BDFDEDADDFB /* AppDelegate.swift */; };
+		8E37D00F461ECB62B749096D /* PopupWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19C148AFE87A46A4A94EBADE /* PopupWindowController.swift */; };
+		9194BBAE9898CC600DAE34CA /* MottoPingMobileApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0464126782B5B11ABC185C27 /* MottoPingMobileApp.swift */; };
+		AC869CC024DEFBC7EEFBAE80 /* LoginItemManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAAC1424177353E55E497ABB /* LoginItemManager.swift */; };
+		B1AF45E1922AC36641881B17 /* MottoPingWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 132385FB12811D67B5F3007B /* MottoPingWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		BB479D58F93312F0062D7B72 /* EditorAndSettingsViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 856C04E37C426E03C1BF06FC /* EditorAndSettingsViews.swift */; };
+		D4D90988718A1D320762A4C3 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D538B11579F27F1C24FEAA59 /* NotificationManager.swift */; };
+		D7FF012F7064432ADFF51699 /* PersistenceModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3311AAEF13373535F0CDFEE /* PersistenceModels.swift */; };
+		DD392307B50AA6AB2B9BF64F /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F575F1C016B829CCAB59074 /* WidgetSnapshot.swift */; };
+		DE81DD92CBA06A0056B91D38 /* MottoStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D9F007266A5FE3D7C62D7F5 /* MottoStore.swift */; };
+		F28B86A75D981A624CAC136A /* MottoPingCore in Frameworks */ = {isa = PBXBuildFile; productRef = 0C3E43342B9CF4BD7161F255 /* MottoPingCore */; };
+		F2C9EC8835840660394E163D /* MacCloudSyncController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA624620573DDB390F2B728E /* MacCloudSyncController.swift */; };
+		F9A3373DCC8AE904DE0EA5DB /* GlobalHotKeyController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8C39E53C1DC8F74FB96CD55 /* GlobalHotKeyController.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0EC79E3A79B251BDC72252A3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E911274F9F64A0CAC872E03C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C91B24E8C2CD5FA1ED408BE9;
+			remoteInfo = MottoPingWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		C83724BDE1A44906447E8DC9 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				B1AF45E1922AC36641881B17 /* MottoPingWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		009D2B4264C61016E8F4848C /* MottoPing */ = {isa = PBXFileReference; lastKnownFileType = folder; name = MottoPing; path = ..; sourceTree = SOURCE_ROOT; };
+		0464126782B5B11ABC185C27 /* MottoPingMobileApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MottoPingMobileApp.swift; sourceTree = "<group>"; };
+		0C900E28313596E6E804B9AC /* DataStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataStore.swift; sourceTree = "<group>"; };
+		0D9F007266A5FE3D7C62D7F5 /* MottoStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MottoStore.swift; sourceTree = "<group>"; };
+		132385FB12811D67B5F3007B /* MottoPingWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = MottoPingWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		1469C0F36EF845690C9FF042 /* LocalDeviceStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalDeviceStore.swift; sourceTree = "<group>"; };
+		19C148AFE87A46A4A94EBADE /* PopupWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PopupWindowController.swift; sourceTree = "<group>"; };
+		31D4F2C9E6A74D6A9C124A02 /* MottoPing.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; name = MottoPing.icns; path = ../Resources/MottoPing.icns; sourceTree = SOURCE_ROOT; };
+		353327B96F8C2BDFDEDADDFB /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		37A393F9F755F7AF5016501C /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		3F575F1C016B829CCAB59074 /* WidgetSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSnapshot.swift; sourceTree = "<group>"; };
+		6FD5E3646E2E4B023C1CD99F /* MottoSelector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MottoSelector.swift; sourceTree = "<group>"; };
+		7131D3DCAEADD525B5DBB0C1 /* SettingsWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsWindowController.swift; sourceTree = "<group>"; };
+		856C04E37C426E03C1BF06FC /* EditorAndSettingsViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorAndSettingsViews.swift; sourceTree = "<group>"; };
+		976A6F82D2A02B28528D17C8 /* MottoPingiOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MottoPingiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AE4C32FC00F70300B7E492A6 /* NextMottoIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NextMottoIntent.swift; sourceTree = "<group>"; };
+		B24A070E37BDB301989308C8 /* ReminderController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderController.swift; sourceTree = "<group>"; };
+		BA624620573DDB390F2B728E /* MacCloudSyncController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacCloudSyncController.swift; sourceTree = "<group>"; };
+		CA7EACADC8332A1D44F2651C /* MottoPingMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MottoPingMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CAAC1424177353E55E497ABB /* LoginItemManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginItemManager.swift; sourceTree = "<group>"; };
+		D3311AAEF13373535F0CDFEE /* PersistenceModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceModels.swift; sourceTree = "<group>"; };
+		D538B11579F27F1C24FEAA59 /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
+		E0F2CB2CE9EBF9A4940B2A45 /* RootViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootViews.swift; sourceTree = "<group>"; };
+		F0A37651FBE435C26D96ED01 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F82EB444187406E6E6B4124D /* MottoPingWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MottoPingWidgets.swift; sourceTree = "<group>"; };
+		F8C39E53C1DC8F74FB96CD55 /* GlobalHotKeyController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalHotKeyController.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		175BD3C4B8674C28354190D4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F28B86A75D981A624CAC136A /* MottoPingCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0E638CE4FE3096771465EA90 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				F0A37651FBE435C26D96ED01 /* Assets.xcassets */,
+				856C04E37C426E03C1BF06FC /* EditorAndSettingsViews.swift */,
+				1469C0F36EF845690C9FF042 /* LocalDeviceStore.swift */,
+				0464126782B5B11ABC185C27 /* MottoPingMobileApp.swift */,
+				0D9F007266A5FE3D7C62D7F5 /* MottoStore.swift */,
+				D538B11579F27F1C24FEAA59 /* NotificationManager.swift */,
+				D3311AAEF13373535F0CDFEE /* PersistenceModels.swift */,
+				E0F2CB2CE9EBF9A4940B2A45 /* RootViews.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		44F835A9E093ED28D07FC571 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				009D2B4264C61016E8F4848C /* MottoPing */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		451B1F53C172E8A4B5154C0F = {
+			isa = PBXGroup;
+			children = (
+				0E638CE4FE3096771465EA90 /* App */,
+				9699C764883F815CB554E5D0 /* Mac */,
+				E566A2AD9BCE5EC2E9811798 /* MottoPing */,
+				31D4F2C9E6A74D6A9C124A02 /* MottoPing.icns */,
+				44F835A9E093ED28D07FC571 /* Packages */,
+				7EE982BC56CEA9C436393AA4 /* Shared */,
+				7A877A5B88DC37E758B36F1C /* Widgets */,
+				F201C949291184188CD35AE5 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		7A877A5B88DC37E758B36F1C /* Widgets */ = {
+			isa = PBXGroup;
+			children = (
+				F82EB444187406E6E6B4124D /* MottoPingWidgets.swift */,
+			);
+			path = Widgets;
+			sourceTree = "<group>";
+		};
+		7EE982BC56CEA9C436393AA4 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				AE4C32FC00F70300B7E492A6 /* NextMottoIntent.swift */,
+				3F575F1C016B829CCAB59074 /* WidgetSnapshot.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		9699C764883F815CB554E5D0 /* Mac */ = {
+			isa = PBXGroup;
+			children = (
+				BA624620573DDB390F2B728E /* MacCloudSyncController.swift */,
+			);
+			path = Mac;
+			sourceTree = "<group>";
+		};
+		E566A2AD9BCE5EC2E9811798 /* MottoPing */ = {
+			isa = PBXGroup;
+			children = (
+				353327B96F8C2BDFDEDADDFB /* AppDelegate.swift */,
+				0C900E28313596E6E804B9AC /* DataStore.swift */,
+				F8C39E53C1DC8F74FB96CD55 /* GlobalHotKeyController.swift */,
+				CAAC1424177353E55E497ABB /* LoginItemManager.swift */,
+				37A393F9F755F7AF5016501C /* Models.swift */,
+				6FD5E3646E2E4B023C1CD99F /* MottoSelector.swift */,
+				19C148AFE87A46A4A94EBADE /* PopupWindowController.swift */,
+				B24A070E37BDB301989308C8 /* ReminderController.swift */,
+				7131D3DCAEADD525B5DBB0C1 /* SettingsWindowController.swift */,
+			);
+			name = MottoPing;
+			path = ../Sources/MottoPing;
+			sourceTree = "<group>";
+		};
+		F201C949291184188CD35AE5 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				976A6F82D2A02B28528D17C8 /* MottoPingiOS.app */,
+				CA7EACADC8332A1D44F2651C /* MottoPingMac.app */,
+				132385FB12811D67B5F3007B /* MottoPingWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5F7745984EA1EBC7BD1092EC /* MottoPingiOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 211C902A5769141D65D52057 /* Build configuration list for PBXNativeTarget "MottoPingiOS" */;
+			buildPhases = (
+				5760CAFD71FF6B72AFC460F7 /* Sources */,
+				08BB66368CCAE77013ACAAD7 /* Resources */,
+				175BD3C4B8674C28354190D4 /* Frameworks */,
+				C83724BDE1A44906447E8DC9 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				074E169895A5C857E3D4CDDC /* PBXTargetDependency */,
+			);
+			name = MottoPingiOS;
+			packageProductDependencies = (
+				0C3E43342B9CF4BD7161F255 /* MottoPingCore */,
+			);
+			productName = MottoPingiOS;
+			productReference = 976A6F82D2A02B28528D17C8 /* MottoPingiOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		8ED9B7CD5A476D907DAFDB54 /* MottoPingMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2FA93CA02B6CACC0ABD2A284 /* Build configuration list for PBXNativeTarget "MottoPingMac" */;
+			buildPhases = (
+				B6F2ED91E1CBBAC1ACB0E38A /* Sources */,
+				31D4F2C9E6A74D6A9C124A03 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MottoPingMac;
+			packageProductDependencies = (
+			);
+			productName = MottoPingMac;
+			productReference = CA7EACADC8332A1D44F2651C /* MottoPingMac.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C91B24E8C2CD5FA1ED408BE9 /* MottoPingWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5442D4E2773C9B10BEEB6536 /* Build configuration list for PBXNativeTarget "MottoPingWidgets" */;
+			buildPhases = (
+				596A51CFD156407C48F70319 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MottoPingWidgets;
+			packageProductDependencies = (
+			);
+			productName = MottoPingWidgets;
+			productReference = 132385FB12811D67B5F3007B /* MottoPingWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E911274F9F64A0CAC872E03C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					5F7745984EA1EBC7BD1092EC = {
+						DevelopmentTeam = 7GHMJ5UJQG;
+						ProvisioningStyle = Automatic;
+					};
+					8ED9B7CD5A476D907DAFDB54 = {
+						DevelopmentTeam = 7GHMJ5UJQG;
+						ProvisioningStyle = Automatic;
+					};
+					C91B24E8C2CD5FA1ED408BE9 = {
+						DevelopmentTeam = 7GHMJ5UJQG;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 9DA954DCCD70083F935424A1 /* Build configuration list for PBXProject "MottoPingMobile" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 451B1F53C172E8A4B5154C0F;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				13CBD4856F818744AEDD4DD2 /* XCLocalSwiftPackageReference ".." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = F201C949291184188CD35AE5 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				8ED9B7CD5A476D907DAFDB54 /* MottoPingMac */,
+				C91B24E8C2CD5FA1ED408BE9 /* MottoPingWidgets */,
+				5F7745984EA1EBC7BD1092EC /* MottoPingiOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		08BB66368CCAE77013ACAAD7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2EDCFF0F76E7E3E8CB0B5AFA /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		31D4F2C9E6A74D6A9C124A03 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				31D4F2C9E6A74D6A9C124A01 /* MottoPing.icns in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5760CAFD71FF6B72AFC460F7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BB479D58F93312F0062D7B72 /* EditorAndSettingsViews.swift in Sources */,
+				24303FF0E01240600163A908 /* LocalDeviceStore.swift in Sources */,
+				9194BBAE9898CC600DAE34CA /* MottoPingMobileApp.swift in Sources */,
+				DE81DD92CBA06A0056B91D38 /* MottoStore.swift in Sources */,
+				205A5282E50D8B7BDF5E29A0 /* NextMottoIntent.swift in Sources */,
+				D4D90988718A1D320762A4C3 /* NotificationManager.swift in Sources */,
+				D7FF012F7064432ADFF51699 /* PersistenceModels.swift in Sources */,
+				440751A807C99DC0820925ED /* RootViews.swift in Sources */,
+				00BB478872671C6D1F617E5F /* WidgetSnapshot.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		596A51CFD156407C48F70319 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				473899A546BD975BD1D2CEF1 /* MottoPingWidgets.swift in Sources */,
+				38D286ACBE530EAF2A86123A /* NextMottoIntent.swift in Sources */,
+				DD392307B50AA6AB2B9BF64F /* WidgetSnapshot.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B6F2ED91E1CBBAC1ACB0E38A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				88085E16BDB20A3CCFE0979F /* AppDelegate.swift in Sources */,
+				0B9FD481CDBA952AD0B6D229 /* DataStore.swift in Sources */,
+				F9A3373DCC8AE904DE0EA5DB /* GlobalHotKeyController.swift in Sources */,
+				AC869CC024DEFBC7EEFBAE80 /* LoginItemManager.swift in Sources */,
+				F2C9EC8835840660394E163D /* MacCloudSyncController.swift in Sources */,
+				43C34BD622920D2708E2A631 /* Models.swift in Sources */,
+				6F5121CE613898999C2A0414 /* MottoSelector.swift in Sources */,
+				263E36ABFE0CFE50D96FB10F /* PersistenceModels.swift in Sources */,
+				8E37D00F461ECB62B749096D /* PopupWindowController.swift in Sources */,
+				55149817082A8753C34766DF /* ReminderController.swift in Sources */,
+				48C325CF0C81C6873FE71464 /* SettingsWindowController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		074E169895A5C857E3D4CDDC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C91B24E8C2CD5FA1ED408BE9 /* MottoPingWidgets */;
+			targetProxy = 0EC79E3A79B251BDC72252A3 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		62965E799ACB10CBA21ED8DE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/MottoPingMac.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = "Config/MottoPingMac-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mottoping.mac;
+				PRODUCT_MODULE_NAME = MottoPingMac;
+				PRODUCT_NAME = MottoPing;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) MOTTOPING_LAN_SYNC";
+			};
+			name = Debug;
+		};
+		823A12C6DAC806857D8CD2CE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 7GHMJ5UJQG;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.1;
+			};
+			name = Release;
+		};
+		849F4286B0E8FB7D2A835846 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/MottoPingWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = "Config/MottoPingWidgets-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mottoping.ios.widgets;
+				PRODUCT_NAME = MottoPingWidgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A2C101AC1B768E0B5ECBA7CE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/MottoPingiOS.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = "Config/MottoPingiOS-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mottoping.ios;
+				PRODUCT_NAME = MottoPing;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		B83353110952095BAD73024E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 7GHMJ5UJQG;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.1;
+			};
+			name = Debug;
+		};
+		BAB9DCD40AAD80D2FB8575E0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/MottoPingMac.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = "Config/MottoPingMac-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mottoping.mac;
+				PRODUCT_MODULE_NAME = MottoPingMac;
+				PRODUCT_NAME = MottoPing;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) MOTTOPING_LAN_SYNC";
+			};
+			name = Release;
+		};
+		E0B4571CE75F9BE2D20960C1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/MottoPingiOS.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = "Config/MottoPingiOS-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mottoping.ios;
+				PRODUCT_NAME = MottoPing;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		F3773230AED00F98B58D0180 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/MottoPingWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = "Config/MottoPingWidgets-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mottoping.ios.widgets;
+				PRODUCT_NAME = MottoPingWidgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		211C902A5769141D65D52057 /* Build configuration list for PBXNativeTarget "MottoPingiOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A2C101AC1B768E0B5ECBA7CE /* Debug */,
+				E0B4571CE75F9BE2D20960C1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		2FA93CA02B6CACC0ABD2A284 /* Build configuration list for PBXNativeTarget "MottoPingMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				62965E799ACB10CBA21ED8DE /* Debug */,
+				BAB9DCD40AAD80D2FB8575E0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5442D4E2773C9B10BEEB6536 /* Build configuration list for PBXNativeTarget "MottoPingWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F3773230AED00F98B58D0180 /* Debug */,
+				849F4286B0E8FB7D2A835846 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9DA954DCCD70083F935424A1 /* Build configuration list for PBXProject "MottoPingMobile" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B83353110952095BAD73024E /* Debug */,
+				823A12C6DAC806857D8CD2CE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		13CBD4856F818744AEDD4DD2 /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		0C3E43342B9CF4BD7161F255 /* MottoPingCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MottoPingCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = E911274F9F64A0CAC872E03C /* Project object */;
+}

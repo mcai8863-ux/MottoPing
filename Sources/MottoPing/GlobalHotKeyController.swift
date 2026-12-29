@@ -2,19 +2,33 @@ import Carbon
 import Foundation
 
 final class GlobalHotKeyController {
-    private var hotKeyRef: EventHotKeyRef?
-    private var eventHandlerRef: EventHandlerRef?
-    private let onPressed: () -> Void
+    private enum Shortcut: UInt32 {
+        case showSettings = 1
+        case previousMotto = 2
+        case nextMotto = 3
+    }
 
-    init(onPressed: @escaping () -> Void) {
-        self.onPressed = onPressed
+    private var hotKeyRefs: [EventHotKeyRef] = []
+    private var eventHandlerRef: EventHandlerRef?
+    private let onShowSettings: () -> Void
+    private let onPreviousMotto: () -> Void
+    private let onNextMotto: () -> Void
+
+    init(
+        onShowSettings: @escaping () -> Void,
+        onPreviousMotto: @escaping () -> Void,
+        onNextMotto: @escaping () -> Void
+    ) {
+        self.onShowSettings = onShowSettings
+        self.onPreviousMotto = onPreviousMotto
+        self.onNextMotto = onNextMotto
     }
 
     deinit {
         unregister()
     }
 
-    func registerOptionM() {
+    func registerShortcuts() {
         unregister()
 
         var eventType = EventTypeSpec(
@@ -25,13 +39,24 @@ final class GlobalHotKeyController {
         let selfPointer = Unmanaged.passUnretained(self).toOpaque()
         InstallEventHandler(
             GetApplicationEventTarget(),
-            { _, _, userData in
-                guard let userData else { return noErr }
+            { _, event, userData in
+                guard let event, let userData else { return noErr }
+                var hotKeyID = EventHotKeyID()
+                let status = GetEventParameter(
+                    event,
+                    EventParamName(kEventParamDirectObject),
+                    EventParamType(typeEventHotKeyID),
+                    nil,
+                    MemoryLayout<EventHotKeyID>.size,
+                    nil,
+                    &hotKeyID
+                )
+                guard status == noErr else { return status }
                 let controller = Unmanaged<GlobalHotKeyController>
                     .fromOpaque(userData)
                     .takeUnretainedValue()
                 DispatchQueue.main.async {
-                    controller.onPressed()
+                    controller.perform(shortcutID: hotKeyID.id)
                 }
                 return noErr
             },
@@ -41,22 +66,44 @@ final class GlobalHotKeyController {
             &eventHandlerRef
         )
 
-        let hotKeyID = EventHotKeyID(signature: fourCharCode("MTPG"), id: 1)
-        RegisterEventHotKey(
-            UInt32(kVK_ANSI_M),
-            UInt32(optionKey),
+        register(keyCode: UInt32(kVK_ANSI_M), modifiers: UInt32(optionKey), shortcut: .showSettings)
+        register(keyCode: UInt32(kVK_PageUp), modifiers: 0, shortcut: .previousMotto)
+        register(keyCode: UInt32(kVK_PageDown), modifiers: 0, shortcut: .nextMotto)
+    }
+
+    private func register(keyCode: UInt32, modifiers: UInt32, shortcut: Shortcut) {
+        var hotKeyRef: EventHotKeyRef?
+        let hotKeyID = EventHotKeyID(signature: fourCharCode("MTPG"), id: shortcut.rawValue)
+        let status = RegisterEventHotKey(
+            keyCode,
+            modifiers,
             hotKeyID,
             GetApplicationEventTarget(),
             0,
             &hotKeyRef
         )
+        if status == noErr, let hotKeyRef {
+            hotKeyRefs.append(hotKeyRef)
+        }
+    }
+
+    private func perform(shortcutID: UInt32) {
+        guard let shortcut = Shortcut(rawValue: shortcutID) else { return }
+        switch shortcut {
+        case .showSettings:
+            onShowSettings()
+        case .previousMotto:
+            onPreviousMotto()
+        case .nextMotto:
+            onNextMotto()
+        }
     }
 
     private func unregister() {
-        if let hotKeyRef {
+        for hotKeyRef in hotKeyRefs {
             UnregisterEventHotKey(hotKeyRef)
-            self.hotKeyRef = nil
         }
+        hotKeyRefs.removeAll()
         if let eventHandlerRef {
             RemoveEventHandler(eventHandlerRef)
             self.eventHandlerRef = nil
